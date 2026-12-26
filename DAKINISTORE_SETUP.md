@@ -37,7 +37,22 @@ Apple removed LocalDevVPN from the App Store in December 2026. DakiniStore's inc
 
 The WireGuard tunnel is a local connection back to the iPhone; it is not a commercial VPN service and is not intended to route your normal internet traffic. Turn the tunnel on before installing or refreshing apps. After an iPhone restart, check that WireGuard is on.
 
-## 4. Sign in and import your apps
+## 4. Configure Apple sign-in before the first login
+
+Because Anisette servers can temporarily fail, do this before entering your Apple Account:
+
+1. If the welcome screen asks you to sign in, choose **Setup Later** to reach the main app.
+2. Open **Settings → User Customizations** and switch **On-Device Anisette** OFF. Accept the restart prompt.
+3. Open **Settings → Anisette Servers** and select **SideStore (New)**.
+4. On the Anisette Servers screen, switch **Enable Auto Rotation** OFF.
+5. Return to **Settings → User Customizations → Anisette Client Configuration**.
+6. Scroll to **Remote Server Sync**, tap **Fetch**, then tap **Save as Overrides**.
+7. Return to **User Customizations**, tap **Reset adi.pb**, and leave **Keep header customizations** checked.
+8. Reopen DakiniStore and sign in with the Apple Account used in DakiniLoader.
+
+These are the current SideStore troubleshooting steps for Anisette login failures. If the selected server is temporarily unavailable, the maintained server list includes other alternatives; do not keep retrying against a server returning an HTML 503 or an unparseable response.
+
+## 5. Sign in and import your apps
 
 1. Open DakiniStore and sign in with the same Apple Account you used in DakiniLoader.
 2. Open **My Apps** and refresh DakiniStore once when it shows the 7-day counter. This completes the first setup.
@@ -52,7 +67,7 @@ Apple's free Personal Team allows up to **3 apps installed at once**, **10 App I
 
 - CryptoDakini display name: `DakiniStore`
 - Bundle ID: `net.cryptodakini.DakiniStore`
-- Default Anisette server: `https://ani.iloader.app`
+- Upstream Anisette default: `https://ani.sidestore.io`; select **SideStore (New)** before signing in.
 - SideStore signing, IPA install, app management, pairing and refresh engine (AGPL-3.0)
 
 The app is an independently branded community build based on SideStore; it is not affiliated with Apple or the SideStore project. See [DakiniStore/UPSTREAM.md](DakiniStore/UPSTREAM.md) for license and source details.
