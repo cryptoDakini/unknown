@@ -4,10 +4,17 @@ This repository contains personal CryptoDakini project material.
 
 ## DakiniStore
 
-The first native iPhone app source foundation is in [DakiniStore](DakiniStore/README.md). Download the complete Xcode source archive here:
+DakiniStore is the CryptoDakini-branded iPhone sideloading manager project.
+Its active iOS signing/install/refresh engine is based on the official
+[SideStore project](https://github.com/SideStore/SideStore), under AGPL-3.0,
+with a reproducible CryptoDakini branding patch in [`DakiniStore/`](DakiniStore/).
 
-[**DakiniStore iOS source 0.1.0 (ZIP)**](DakiniStore/DakiniStore-iOS-Source-0.1.0.zip)
+- [DakiniStore project and build guide](DakiniStore/README.md)
+- [Upstream source and license notes](DakiniStore/UPSTREAM.md)
+- [Build on GitHub Actions](https://github.com/cryptoDakini/unknown/actions/workflows/dakinistore-ios.yml)
 
-Current scope: SwiftUI iPhone app shell and private IPA file library. Signing, installation, pairing, and background renewal are not implemented yet; see the project status before treating this as a working sideloader.
+The initial 0.1.0 SwiftUI IPA-library prototype remains archived as
+[`DakiniStore-iOS-Source-0.1.0.zip`](DakiniStore/DakiniStore-iOS-Source-0.1.0.zip).
 
-The original repository image **Ethereal Lotus Goddess in a Celestial Palace.png** is preserved and has not been changed.
+The original image **Ethereal Lotus Goddess in a Celestial Palace.png** is
+preserved in the repository and is not modified by the DakiniStore workflow.

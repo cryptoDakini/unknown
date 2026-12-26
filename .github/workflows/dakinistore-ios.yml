@@ -1,0 +1,54 @@
+name: Build DakiniStore for iPhone
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'DakiniStore/**'
+      - '.github/workflows/dakinistore-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SIDESTORE_REPOSITORY: SideStore/SideStore
+  SIDESTORE_COMMIT: 0a83c781678775e7fb3732d9ce47ee7621890b2a
+
+jobs:
+  build-ios:
+    name: Build DakiniStore IPA
+    runs-on: xcode-27
+    steps:
+      - name: Checkout CryptoDakini project
+        uses: actions/checkout@v7
+        with:
+          path: project
+
+      - name: Checkout pinned SideStore engine and submodules
+        uses: actions/checkout@v7
+        with:
+          repository: SideStore/SideStore
+          ref: 0a83c781678775e7fb3732d9ce47ee7621890b2a
+          path: upstream
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install build tools
+        run: brew install ldid xcbeautify
+
+      - name: Build branded iPhone IPA
+        shell: bash
+        run: project/DakiniStore/scripts/build-on-macos.sh upstream
+
+      - name: Upload DakiniStore IPA and notices
+        uses: actions/upload-artifact@v7
+        with:
+          name: DakiniStore-iOS-${{ github.run_number }}
+          path: |
+            project/build-output/DakiniStore-iOS-Build-Package.zip
+            project/build-output/DakiniStore.ipa
+            project/build-output/BUILD-INFO.txt
+            project/build-output/UPSTREAM-AGPL-3.0.txt
+          if-no-files-found: error
+          retention-days: 30
