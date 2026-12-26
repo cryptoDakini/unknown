@@ -45,7 +45,8 @@ Bundle identifier: $BUNDLE_ID
 Upstream project: https://github.com/SideStore/SideStore
 Upstream commit: 0a83c781678775e7fb3732d9ce47ee7621890b2a
 License: GNU Affero General Public License v3.0 (AGPL-3.0)
-Default Anisette server: https://ani.iloader.app
+Upstream Anisette default: https://ani.sidestore.io
+Select SideStore (New) in Settings before first Apple sign-in, as described in DAKINISTORE_SETUP.md.
 
 This is an ad-hoc/fake-signed IPA artifact. It is not signed to your Apple ID.
 Use DakiniLoader to sign it with your Apple ID before installation.
