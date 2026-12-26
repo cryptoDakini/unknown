@@ -8,7 +8,6 @@ OLD_ID = "com.SideStore.SideStore"
 NEW_ID = "net.cryptodakini.DakiniStore"
 OLD_GROUP = "group.com.SideStore.SideStore"
 NEW_GROUP = "group.net.cryptodakini.DakiniStore"
-ANISETTE = "https://ani.iloader.app"
 TEXT = {".swift", ".plist", ".entitlements", ".xcconfig", ".pbxproj", ".strings", ".json", ".xml", ".sh", ".md", ".txt", ".h", ".m", ".mm", ".c", ".cpp"}
 
 root = Path(sys.argv[1]).resolve()
@@ -38,7 +37,9 @@ with info_path.open("rb") as f:
     info = plistlib.load(f)
 info["CFBundleDisplayName"] = "DakiniStore"
 info["CFBundleName"] = "DakiniStore"
-info["ALTAnisetteURL"] = ANISETTE
+anisette_url = info.get("ALTAnisetteURL", "")
+if anisette_url != "https://ani.sidestore.io":
+    raise SystemExit(f"Unexpected upstream Anisette default: {anisette_url!r}; review before changing it")
 info["NSLocalNetworkUsageDescription"] = "DakiniStore uses your local network for device pairing and on-device app refresh."
 info_path.write_bytes(plistlib.dumps(info, fmt=plistlib.FMT_XML, sort_keys=False))
 
@@ -51,4 +52,4 @@ if "ORG_IDENTIFIER=net.cryptodakini" not in (root / "Makefile").read_text():
 if "$(ORG_IDENTIFIER).DakiniStore" not in (root / "Build.xcconfig").read_text():
     raise SystemExit("Build.xcconfig bundle name patch failed")
 print(f"DakiniStore branding applied to {changed} upstream text files")
-print(f"Bundle ID: {NEW_ID}; app group: {NEW_GROUP}; Anisette: {ANISETTE}")
+print(f"Bundle ID: {NEW_ID}; app group: {NEW_GROUP}; upstream Anisette default preserved: {anisette_url}")
