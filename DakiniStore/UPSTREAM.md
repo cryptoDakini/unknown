@@ -11,7 +11,7 @@ The build applies a small, reproducible branding patch:
 - Home Screen display name: **DakiniStore**
 - Bundle identifier: `net.cryptodakini.DakiniStore`
 - App group: `group.net.cryptodakini.DakiniStore`
-- Default Anisette endpoint: `https://ani.iloader.app`
+- Preserve the upstream Anisette default: `https://ani.sidestore.io`; the user can select **SideStore (New)** from the maintained server catalog for sign-in.
 
 It does not remove SideStore attribution, upstream license terms, source files,
 or third-party notices. The build artifact includes the upstream README and
